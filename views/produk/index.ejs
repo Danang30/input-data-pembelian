@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Produk & Stock</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Admin Toko</h1>
+            <ul class="nav-menu">
+                <li><a href="/pembelian" class="nav-link">Pembelian</a></li>
+                <li><a href="/produk" class="nav-link active">Produk & Stock</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h2>Data Produk & Stock</h2>
+        </div>
+
+        <div class="card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kode Produk</th>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stock</th>
+                        <th>Status Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% produk.forEach((item, index) => { %>
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= item.kode_produk %></td>
+                            <td><%= item.nama_produk %></td>
+                            <td><%= item.kategori %></td>
+                            <td>Rp <%= item.harga.toLocaleString('id-ID') %></td>
+                            <td><%= item.stock %></td>
+                            <td>
+                                <% if (item.stock > 10) { %>
+                                    <span class="badge badge-success">Tersedia</span>
+                                <% } else if (item.stock > 0) { %>
+                                    <span class="badge badge-warning">Stock Menipis</span>
+                                <% } else { %>
+                                    <span class="badge badge-danger">Habis</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h3>Total Produk</h3>
+                <p class="summary-number"><%= produk.length %></p>
+            </div>
+            <div class="summary-card">
+                <h3>Stock Tersedia</h3>
+                <p class="summary-number"><%= produk.filter(p => p.stock > 0).length %></p>
+            </div>
+            <div class="summary-card">
+                <h3>Stock Habis</h3>
+                <p class="summary-number"><%= produk.filter(p => p.stock === 0).length %></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Sistem Pembelian Toko. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

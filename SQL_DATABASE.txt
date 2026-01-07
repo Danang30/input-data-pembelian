@@ -1,0 +1,94 @@
+-- =============================================
+-- SQL SCRIPT - SISTEM PEMBELIAN TOKO
+-- =============================================
+
+-- Buat Database
+CREATE DATABASE IF NOT EXISTS toko_pembelian;
+USE toko_pembelian;
+
+-- =============================================
+-- TABEL PRODUK
+-- =============================================
+CREATE TABLE produk (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    kode_produk VARCHAR(50) UNIQUE NOT NULL,
+    nama_produk VARCHAR(100) NOT NULL,
+    harga DECIMAL(10,2) NOT NULL,
+    kategori VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =============================================
+-- TABEL STOCK
+-- =============================================
+CREATE TABLE stock (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    produk_id INT NOT NULL,
+    jumlah INT NOT NULL DEFAULT 0,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (produk_id) REFERENCES produk(id) ON DELETE CASCADE
+);
+
+-- =============================================
+-- TABEL PEMBELIAN
+-- =============================================
+CREATE TABLE pembelian (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    kode_pembelian VARCHAR(50) UNIQUE NOT NULL,
+    produk_id INT NOT NULL,
+    jumlah INT NOT NULL,
+    total_harga DECIMAL(10,2) NOT NULL,
+    tanggal_pembelian DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('aktif', 'dibatalkan') DEFAULT 'aktif',
+    keterangan TEXT,
+    FOREIGN KEY (produk_id) REFERENCES produk(id)
+);
+
+-- =============================================
+-- INSERT DATA PRODUK (10 Produk)
+-- =============================================
+INSERT INTO produk (kode_produk, nama_produk, harga, kategori) VALUES
+('PRD001', 'Laptop Asus ROG', 15000000.00, 'Elektronik'),
+('PRD002', 'Mouse Logitech G502', 750000.00, 'Aksesoris'),
+('PRD003', 'Keyboard Mechanical RGB', 1200000.00, 'Aksesoris'),
+('PRD004', 'Monitor LG 24 inch', 2500000.00, 'Elektronik'),
+('PRD005', 'Headset Gaming Razer', 850000.00, 'Aksesoris'),
+('PRD006', 'Webcam HD 1080p', 650000.00, 'Elektronik'),
+('PRD007', 'Speaker Bluetooth JBL', 450000.00, 'Elektronik'),
+('PRD008', 'Mousepad Gaming RGB', 250000.00, 'Aksesoris'),
+('PRD009', 'USB Hub 7 Port', 350000.00, 'Aksesoris'),
+('PRD010', 'SSD 1TB Samsung', 1800000.00, 'Storage');
+
+-- =============================================
+-- INSERT DATA STOCK
+-- =============================================
+INSERT INTO stock (produk_id, jumlah) VALUES
+(1, 10),
+(2, 25),
+(3, 15),
+(4, 8),
+(5, 20),
+(6, 12),
+(7, 30),
+(8, 50),
+(9, 18),
+(10, 15);
+
+-- =============================================
+-- QUERY UNTUK CEK DATA
+-- =============================================
+
+-- Cek semua produk dengan stock
+SELECT p.*, s.jumlah as stock 
+FROM produk p 
+LEFT JOIN stock s ON p.id = s.produk_id;
+
+-- Cek semua pembelian
+SELECT p.*, pr.nama_produk 
+FROM pembelian p 
+JOIN produk pr ON p.produk_id = pr.id 
+ORDER BY p.tanggal_pembelian DESC;
+
+-- =============================================
+-- SELESAI
+-- =============================================
